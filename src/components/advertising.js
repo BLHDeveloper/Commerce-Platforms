@@ -1,18 +1,19 @@
 import React from 'react';
-import Button from './button'; // Assurez-vous que le chemin est correct
+import Button from './button';
+
 const Advertising = () => {
     return (
-      <div className="inline-flex flex-col justify-center items-start gap-[10px] px-[88px] py-4 bg-[#2580FF] mt-[80px] mb-[80px]">
-        <div className="flex items-center gap-[226px]">
+      <div className="flex w-full flex-col justify-center items-start container-page py-6 bg-[#2580FF] section-spacing">
+        <div className="flex items-center justify-between w-full flex-wrap gap-6 lg:gap-10">
           {/* image+texts */}
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-10">
-              <div className="w-[113px] h-[140px] bg-[url('/images/image.png')] bg-center bg-cover bg-no-repeat"></div>
-              <div className="text-white font-[Basier_Circle] text-[80px] font-bold leading-[60px]">
+          <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap">
+            <div className="flex items-center gap-6 md:gap-10">
+              <div className="w-[80px] h-[100px] md:w-[113px] md:h-[140px] bg-[url('/images/image.png')] bg-center bg-cover bg-no-repeat shrink-0"></div>
+              <div className="text-white text-[40px] md:text-[60px] lg:text-[80px] font-bold leading-[1]">
                 -20%
               </div>
             </div>
-            <h1 className="text-white font-[Basier_Circle] text-[46px] font-bold leading-[60px] w-[515px]">
+            <h1 className="text-white text-[24px] md:text-[32px] lg:text-[46px] font-bold leading-[1.3] max-w-[515px]">
               on power tools
             </h1>
           </div>

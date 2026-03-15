@@ -1,6 +1,7 @@
 import React from "react";
 import Title from "@/components/title";
 import Button from "./button";
+
 const Events = () => {
   const categoriesList = [
     {
@@ -36,28 +37,29 @@ const Events = () => {
         "This course is conducted in the form of lectures via the Internet and ends with an examination, also online...",
     },
   ];
+
   return (
     <>
-      <div className="flex-row w-full px-[88px] mt-[80px] mb-[80px]">
+      <div className="container-page section-spacing">
         <Title title="Events for you" linkText="Show all events" />
-        <div className="flex gap-[20px]">
+        <div className="grid-responsive">
           {categoriesList.map((product) => (
-            <div key={product.id} className="inline-flex flex-col items-start">
+            <div key={product.id} className="flex flex-col items-start card-hover rounded-lg overflow-hidden">
               <div
-                className="w-[301px] h-[170px] rounded-t-[8px] rounded-b-none bg-gray-200 bg-center bg-cover"
+                className="w-full h-[170px] rounded-t-[8px] bg-gray-200 bg-center bg-cover"
                 style={{
                   backgroundImage: `url(${product.image})`,
                 }}
               ></div>
-              <div className="flex h-[276px] p-[16px_8px] flex-col items-start gap-4 self-stretch rounded-b-lg border border-[#F6F8FB] bg-white">
-                <h5 className="text-[#0C0C0C]  text-[20px] font-bold leading-[26px] w-[285px] h-[52px]">
+              <div className="flex min-h-[276px] p-4 flex-col items-start gap-4 self-stretch rounded-b-lg border border-[#F6F8FB] bg-white">
+                <h5 className="text-[#0C0C0C] text-[20px] font-bold leading-[26px]">
                   {product.title}
                 </h5>
-                <span className="text-[#1071FF]  text-[14px] font-normal leading-[170%] w-[285px]">
-                  23.05.2021 | London, UK
+                <span className="text-[#1071FF] text-[14px] font-normal leading-[170%]">
+                  {product.date}
                 </span>
 
-                <p className="text-[#0C0C0C]  text-[16px] font-normal leading-[24px] w-[285px]">
+                <p className="text-[#0C0C0C] text-[16px] font-normal leading-[24px]">
                   {product.Description}
                 </p>
                 <Button label="Know more" variant="outlineBlue" />

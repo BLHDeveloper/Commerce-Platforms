@@ -42,7 +42,7 @@ const Input = ({
           defaultValue={defaultValue}
           onFocus={() => setIsFocused(true)} // Détecte le focus
           onBlur={() => setIsFocused(false)} // Détecte la perte de focus
-          className={`flex py-3 px-4 items-center gap-2 flex-[1_0_0] self-stretch rounded-lg border bg-white focus:outline-none`}
+          className={`flex py-3 px-4 items-center gap-2 flex-[1_0_0] self-stretch rounded-lg border bg-white focus:outline-none transition-colors`}
           style={{ borderColor }} // Application de la couleur de bordure
         />
         <span

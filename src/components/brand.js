@@ -33,7 +33,7 @@ export default function Brand() {
 
   return (
     <>
-      <div className="flex-row w-full px-[88px]">
+      <div className="container-page section-spacing">
         <Title title="Our brands" linkText="Show all brands" />
         {/* brand carousel */}
         <div className="flex flex-col justify-between items-center gap-[17px]">

@@ -4,6 +4,7 @@ import Button from "./button";
 import { useState } from "react";
 import Input from "./input";
 import Dropdown from "./Dropdown";
+
 export default function Products() {
   const [clickedButtons, setClickedButtons] = useState({});
   const [cart, setCart] = useState({});
@@ -27,12 +28,12 @@ export default function Products() {
       id: 1,
       image: "/images/product1.png",
       discount: "-30%",
-      stockStatus: true, // Modifié pour utiliser un booléen
+      stockStatus: true,
       partNo: "Omnires | Part No. 2123532",
       title: "Connection with a handle Omnires round",
       details: [
         "Material of execution: brass",
-        "Manufacturer’s color: chrome",
+        "Manufacturer's color: chrome",
         "Guarantee: 5 years",
       ],
       price: "$45.00 net",
@@ -44,7 +45,7 @@ export default function Products() {
       id: 2,
       image: "/images/product2.png",
       discount: "-15%",
-      stockStatus: true, // Modifié pour utiliser un booléen
+      stockStatus: true,
       partNo: "GoodHome | Part No. 234565",
       title: "Countertop washbasin GoodHome Tekapo",
       details: [
@@ -61,7 +62,7 @@ export default function Products() {
       id: 3,
       image: "/images/product3.png",
       discount: "-15%",
-      stockStatus: true, // Modifié pour utiliser un booléen
+      stockStatus: true,
       partNo: "GoodHome | Part No. 234565",
       title: "Perforated Simpson tape 25 x 2500 x 2 mm",
       details: [
@@ -78,12 +79,12 @@ export default function Products() {
       id: 4,
       image: "/images/product4.png",
       discount: "-15%",
-      stockStatus: false, // Modifié pour utiliser un booléen
+      stockStatus: false,
       partNo: "Omnires | Part No. 2123532",
       title: "Connection with a handle Omnires round",
       details: [
         "Material of execution: brass",
-        "Manufacturer’s color: chrome",
+        "Manufacturer's color: chrome",
         "Guarantee: 5 years",
       ],
       price: "$45.00 net",
@@ -95,14 +96,14 @@ export default function Products() {
 
   return (
     <>
-      <div className="flex-row w-full px-[88px]">
+      <div className="container-page section-spacing">
         <Title
           title="Recommended products"
           linkText="Show all recommended products"
         />
-        <div className="flex gap-[20px]">
+        <div className="grid-responsive">
           {productList.map((product) => (
-            <div key={product.id} className="flex w-[301px] flex-col">
+            <div key={product.id} className="flex w-full flex-col card-hover rounded-lg overflow-hidden">
               <div
                 className="flex justify-between w-full pt-4 pb-4 h-[246px] flex-col shrink-0 rounded-t-[8px] border border-[#F6F8FB]"
                 style={{
@@ -117,7 +118,8 @@ export default function Products() {
                   </div>
                   <button
                     type="button"
-                    className="flex w-8 h-8 p-[5.333px] justify-center items-center shrink-0 rounded-full bg-[#E6EFFB]"
+                    aria-label="Add to favorites"
+                    className="flex w-8 h-8 p-[5.333px] justify-center items-center shrink-0 rounded-full bg-[#E6EFFB] hover:bg-[#d0e2f7] transition-colors"
                     onClick={() => handleButtonClick(product.id)}
                   >
                     <div className="w-[22px] h-[22px] shrink-0">
@@ -152,9 +154,9 @@ export default function Products() {
                   </button>
                 </div>
                 <div className="flex px-2 justify-between items-end">
-                  <div className="w-[117px] h-[28px] shrink-0">
+                  <div className="shrink-0">
                     {product.stockStatus ? (
-                      <div className="flex w-[88px] h-[28px] shrink-0 rounded-[4px] border border-[#F6F8FB] bg-white justify-center items-center gap-[4px]">
+                      <div className="flex h-[28px] shrink-0 rounded-[4px] border border-[#F6F8FB] bg-white justify-center items-center gap-[4px] px-2">
                         <div className="w-4 h-4 shrink-0">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -176,12 +178,12 @@ export default function Products() {
                             </defs>
                           </svg>
                         </div>
-                        <span className="text-[#00893A] text-[14px] font-normal leading-[170%] ">
+                        <span className="text-[#00893A] text-[14px] font-normal leading-[170%]">
                           In stock
                         </span>
                       </div>
                     ) : (
-                      <div className="flex w-[226px] h-[28px] shrink-0 rounded-[4px] border border-[#F6F8FB] bg-white justify-center items-center gap-[4px]">
+                      <div className="flex h-[28px] shrink-0 rounded-[4px] border border-[#F6F8FB] bg-white justify-center items-center gap-[4px] px-2">
                         <div className="w-4 h-4 shrink-0">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -196,7 +198,7 @@ export default function Products() {
                             />
                           </svg>
                         </div>
-                        <span className="text-[#F52F2F] font-[Basier_Square] text-[14px] font-normal leading-[170%]">
+                        <span className="text-[#F52F2F] text-[14px] font-normal leading-[170%]">
                           Exp. delivery on Jun 14, 2022
                         </span>
                       </div>
@@ -268,7 +270,7 @@ export default function Products() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 self-stretch">
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between items-center flex-wrap gap-1">
                     <span className="text-[#1071FF] text-[14px] font-semibold leading-[170%]">
                       your price
                     </span>
@@ -286,12 +288,12 @@ export default function Products() {
                       className="w-[71px]"
                     />
 
-                    <Dropdown value={product.itemLabel} className="w-[200px]" />
+                    <Dropdown value={product.itemLabel} className="flex-1" />
                   </div>
                   <Button
                     label={cart[product.id] ? "Remove to cart" : "Add to cart"}
                     onClick={() => handleAddToCart(product.id)}
-                    disabled={!product.stockStatus} // Désactiver si stockStatus est false
+                    disabled={!product.stockStatus}
                     icon="right"
                   />
                 </div>

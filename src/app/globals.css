@@ -1,9 +1,61 @@
 @import "tailwindcss";
 
+/* ========================================
+   DESIGN SYSTEM — Custom Properties
+   ======================================== */
 :root {
-  --background: #ffffff;
-  --orange: #FF4E00; /* Ajout de la couleur orange */
+  /* Colors — Primary */
+  --color-primary: #1071FF;
+  --color-primary-hover: #004796;
+  --color-primary-active: #0E5DC1;
+  --color-primary-light: #E6EFFB;
+
+  /* Colors — Accent */
+  --color-accent: #FF4E00;
+  --color-accent-hover: #FF7E27;
+  --color-accent-orange: #FF7E27;
+
+  /* Colors — Neutral */
+  --color-text: #0C0C0C;
+  --color-text-secondary: #434447;
+  --color-text-muted: #737B7D;
+  --color-border: #EAECEE;
+  --color-disabled: #CFD2D5;
+  --color-bg: #ffffff;
+  --color-bg-light: #F6F8FB;
+
+  /* Colors — Semantic */
+  --color-success: #00893A;
+  --color-error: #F52F2F;
+
+  /* Spacing */
+  --space-section: clamp(2.5rem, 5vw, 5rem);
+  --space-container-x: clamp(1rem, 5vw, 5.5rem);
+  --space-gap: clamp(0.75rem, 2vw, 1.25rem);
+
+  /* Typography */
+  --font-primary: "Basier Circle", system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
 }
+
+/* ========================================
+   Typography
+   ======================================== */
 @font-face {
   font-family: "Basier Circle";
   src: local("Basier Circle Circle Regular"),
@@ -13,24 +65,120 @@
   font-style: normal;
 }
 
-body {
-  background: var(--background);
-  font-family: "Basier Circle"; /* Appliquez la police ici */
+/* ========================================
+   Base Styles
+   ======================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
+
+body {
+  background: var(--color-bg);
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   Interactive Elements — Global Transitions
+   ======================================== */
+a,
+button,
+input,
+select {
+  transition: all var(--transition-base);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Responsive Container
+   ======================================== */
+.container-page {
+  width: 100%;
+  padding-left: var(--space-container-x);
+  padding-right: var(--space-container-x);
+}
+
+/* Section spacing — replaces mt-[80px] mb-[80px] */
+.section-spacing {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+/* ========================================
+   Card Hover Effect
+   ======================================== */
+.card-hover {
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  box-shadow: var(--shadow-card);
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   Responsive Grid for Content Sections
+   ======================================== */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-gap);
+}
+
+@media (min-width: 640px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========================================
+   Scrollbar Hiding
+   ======================================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================
+   Brands Carousel
+   ======================================== */
 .brands-carousel {
   display: flex;
   overflow-x: auto;
   scroll-behavior: smooth;
 }
 
-
-/* Classe utilitaire personnalisée pour Tailwind */
+/* ========================================
+   Tailwind Utilities
+   ======================================== */
 @layer utilities {
   .bg-orange-custom {
-    background-color: var(--orange);
+    background-color: var(--color-accent);
   }
   .text-orange-custom {
-    color: var(--orange);
+    color: var(--color-accent);
   }
 }
-

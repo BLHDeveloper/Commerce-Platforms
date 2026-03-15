@@ -18,22 +18,23 @@ const Ads = () => {
       title: "New iPhone now available!",
     },
   ];
+
   return (
     <>
-      <div className="flex-row w-full px-[88px] mt-[80px] mb-[80px]">
-        <div className="inline-flex items-start gap-5">
+      <div className="container-page section-spacing">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {categoriesList.map((product) => (
             <div
               key={product.id}
-              className="flex items-center rounded-[8px] shadow-[0px_8px_20px_0px_rgba(0,0,0,0.05)]"
+              className="flex items-center rounded-[8px] card-hover overflow-hidden cursor-pointer"
             >
-              <div className="flex flex-col justify-center items-start gap-2.5 px-6 py-21.5 rounded-tl-[8px] rounded-bl-[8px] bg-[#FF7E27]">
-                <h5 className="flex flex-col justify-center w-[156px] h-[62px] text-white font-[Basier_Circle] text-[20px] font-bold leading-[26px]">
+              <div className="flex flex-col justify-center items-start gap-2.5 px-6 py-10 rounded-l-[8px] bg-[#FF7E27] min-w-[40%]">
+                <h5 className="flex flex-col justify-center text-white text-[20px] font-bold leading-[26px]">
                   {product.title}
                 </h5>
               </div>
               <div
-                className="w-[204px] h-[234px] rounded-tr-[8px] rounded-br-[8px] bg-gray-200 bg-center bg-cover"
+                className="w-full h-[234px] rounded-r-[8px] bg-gray-200 bg-center bg-cover"
                 style={{
                   backgroundImage: `url(${product.image})`,
                 }}

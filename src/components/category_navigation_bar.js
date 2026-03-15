@@ -120,8 +120,8 @@ const CategoryItem = ({
       </button>
       {isActive && categoryData && (
         <div
-          className="w-[1441px] h-[484px] bg-white absolute left-0 inline-flex justify-center items-center gap-[163px] px-[42px] pt-[32px] pb-[48px] pl-[88px]"
-          style={{ top: "210px" }}
+          className="w-full max-h-[484px] bg-white absolute left-0 flex justify-center items-center gap-8 lg:gap-16 container-page pt-8 pb-12 z-50 shadow-[var(--shadow-dropdown)]"
+          style={{ top: "100%" }}
         >
           <div className="flex justify-center items-start gap-[121px]">
             <div className="flex flex-col w-[200px] items-start gap-8">
@@ -467,8 +467,8 @@ const CategoryNavigationBar = () => {
 
   return (
     <>
-      <div className="flex w-full h-[82px] px-[88px] items-center bg-[#F6F8FB] justify-between">
-        <div className="inline-flex items-center gap-[64px]">
+      <div className="flex w-full h-auto min-h-[82px] container-page items-center bg-[#F6F8FB] justify-between py-3 relative">
+        <div className="flex items-center gap-4 md:gap-8 lg:gap-16 overflow-x-auto custom-scrollbar">
           {categories.map((category, index) => (
             <CategoryItem
               key={index}
@@ -480,7 +480,7 @@ const CategoryNavigationBar = () => {
             />
           ))}
         </div>
-        <div className="flex items-center gap-[32px]">
+        <div className="hidden md:flex items-center gap-4 lg:gap-8">
           {navbarItems.map((item, index) => (
             <NavbarItem
               key={index}

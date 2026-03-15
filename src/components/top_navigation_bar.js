@@ -30,7 +30,7 @@ const DropdownItem = ({ label, dynamicContent, isOpen, onClick, onSelect }) => {
         </div>
       </div>
       {isOpen && (
-        <div className="flex flex-col items-start absolute mt-6  w-[213px]">
+        <div className="flex flex-col items-start absolute mt-6 w-[213px] z-50 shadow-[var(--shadow-dropdown)]">
           {dynamicContent.map((item) => (
             <div
               key={item.id}
@@ -108,7 +108,7 @@ const UserInfo = ({
       <div className="w-[24px] h-[24px]">{avatar}</div>
     </div>
     {isOpen && (
-      <div className="flex flex-col items-start absolute mt-6 z-1">
+      <div className="flex flex-col items-start absolute mt-6 z-50 shadow-[var(--shadow-dropdown)]">
         {dynamicContent.map((item) => (
           <div
             key={item.id}
@@ -201,7 +201,7 @@ const TopNavigationBar = () => {
 
   return (
     <>
-      <div className="flex w-full h-[48px] px-[88px] py-2 justify-between items-center bg-[#F6F8FB]">
+      <div className="hidden md:flex w-full h-[48px] container-page py-2 justify-between items-center bg-[#F6F8FB]">
         {/* left bar */}
         <div className="flex items-start gap-4">
           {dropdownItems.map((item, index) => (
@@ -327,7 +327,7 @@ const TopNavigationBar = () => {
 
       {/* Modale de connexion */}
       {isLoginModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 ">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50 transition-opacity">
           {/* login */}
           <div className="inline-flex flex-col items-center gap-6 px-6 pt-6 pb-16 rounded-lg bg-white">
             {/* Header + Close Icon */}
@@ -422,7 +422,7 @@ const TopNavigationBar = () => {
 
       {/* Modale d'inscription */}
       {isRegisterModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50 transition-opacity">
           <div className="inline-flex flex-col items-center gap-6 px-6 pt-6 pb-16 rounded-lg bg-white">
             {/* Header + Close Icon */}
             <div className="flex flex-col items-end gap-4">

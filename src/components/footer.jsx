@@ -3,9 +3,11 @@ import React, { useState } from "react";
 import Button from "./button";
 import Checkbox from "./checkbox";
 import Input from "./input";
+
 const Footer = () => {
   const [email, setEmail] = useState("");
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
   const footerSections = [
     {
       title: "How to buy",
@@ -45,18 +47,18 @@ const Footer = () => {
       ],
     },
   ];
+
   return (
-    // <footer className="flex w-[1440px] px-[88px] pt-[40px] items-start gap-[20px] bg-[#F6F8FB]">
-    <footer className="flex flex-col w-full px-[88px] pt-[40px] bg-[#F6F8FB]">
-      <div className="flex flex-col items-start gap-[40px]">
+    <footer className="flex flex-col w-full container-page pt-10 bg-[#F6F8FB]">
+      <div className="flex flex-col items-start gap-10">
         {/* footer section */}
-        <div className="flex w-[1263px] justify-between items-start">
+        <div className="flex w-full justify-between items-start gap-8 flex-col lg:flex-row">
           {/* newsletter section */}
-          <div className="flex flex-col items-start gap-[24px]">
+          <div className="flex flex-col items-start gap-6 w-full lg:max-w-[301px] shrink-0">
             <h2 className="text-xl font-bold text-[#0C0C0C]">
               Sign up for news
             </h2>
-            <p className="w-[301px] text-[#0C0C0C] font-normal text-[14px] leading-[170%] ">
+            <p className="text-[#0C0C0C] font-normal text-[14px] leading-[170%]">
               Keep up to date with the latest product launches and news. Find
               out more about our brands and get special promo codes.
             </p>
@@ -72,18 +74,18 @@ const Footer = () => {
                   : isValidEmail(email)
                   ? "Success"
                   : "Error"
-              } 
+              }
             />
             {/* CTA+checkbox */}
-            <div className="flex flex-col w-[301px] items-start gap-[16px]">
+            <div className="flex flex-col w-full items-start gap-4">
               {/* Button */}
               <Button label="Sign up for newsletter" className="w-full" />
               {/* checkbox */}
-              <label className="flex w-[301px] items-center gap-[8px]">
+              <label className="flex items-center gap-2 cursor-pointer">
                 <Checkbox />
                 <span className="text-sm text-[#0C0C0C]">
                   I accept{" "}
-                  <a href="#" className="text-[#1071FF] ">
+                  <a href="#" className="text-[#1071FF] hover:underline">
                     the personal data management.
                   </a>
                 </span>
@@ -91,9 +93,9 @@ const Footer = () => {
             </div>
           </div>
           {/* footer sections with links */}
-          <div className="flex flex-wrap justify-between gap-[24px]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 w-full">
             {footerSections.map((section, index) => (
-              <div key={index} className="flex flex-col gap-[24px]">
+              <div key={index} className="flex flex-col gap-6">
                 <h4 className="text-lg font-bold text-[#0C0C0C]">
                   {section.title}
                 </h4>
@@ -102,7 +104,7 @@ const Footer = () => {
                     <a
                       key={idx}
                       href="#"
-                      className="text-sm text-[#0C0C0C] hover:underline"
+                      className="text-sm text-[#0C0C0C] hover:text-[#1071FF] hover:underline transition-colors"
                     >
                       {link}
                     </a>
@@ -112,14 +114,14 @@ const Footer = () => {
             ))}
           </div>
         </div>
-        {/* button bar */}
-        <div className="flex flex-col items-start">
+        {/* bottom bar */}
+        <div className="flex flex-col items-start w-full">
           {/* divider */}
-          <div className="w-[1264px] h-[1px] bg-[#E6EFFB]"></div>
+          <div className="w-full h-[1px] bg-[#E6EFFB]"></div>
           {/* bottom bar/box */}
-          <div className="flex w-[1264px] py-[16px] justify-between items-center bg-[#F6F8FB]">
+          <div className="flex w-full py-4 justify-between items-center bg-[#F6F8FB] flex-col sm:flex-row gap-4">
             {/* copyright */}
-            <div className="flex items-start gap-[8px]">
+            <div className="flex items-center gap-2">
               <div className="w-[24px] h-[24px]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -141,14 +143,14 @@ const Footer = () => {
                   </defs>
                 </svg>
               </div>
-              <p className="text-[#434447] font-normal text-[14px] leading-[170%] ">
+              <p className="text-[#434447] font-normal text-[14px] leading-[170%]">
                 2021 Cloudflight
               </p>
             </div>
             {/* logo/socials */}
-            <div className="flex justify-center items-center gap-[40px]">
-              <div className="flex items-start gap-[16px]">
-                <div className="w-[24px] h-[24px]">
+            <div className="flex justify-center items-center gap-10">
+              <div className="flex items-center gap-4">
+                <a href="#" aria-label="Facebook" className="w-[24px] h-[24px] opacity-80 hover:opacity-100 transition-opacity">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -172,8 +174,8 @@ const Footer = () => {
                       </clipPath>
                     </defs>
                   </svg>
-                </div>
-                <div className="w-[24px] h-[24px]">
+                </a>
+                <a href="#" aria-label="Instagram" className="w-[24px] h-[24px] opacity-80 hover:opacity-100 transition-opacity">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -201,8 +203,8 @@ const Footer = () => {
                       </clipPath>
                     </defs>
                   </svg>
-                </div>
-                <div className="w-[24px] h-[24px]">
+                </a>
+                <a href="#" aria-label="YouTube" className="w-[24px] h-[24px] opacity-80 hover:opacity-100 transition-opacity">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -226,7 +228,7 @@ const Footer = () => {
                       </clipPath>
                     </defs>
                   </svg>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -235,4 +237,5 @@ const Footer = () => {
     </footer>
   );
 };
+
 export default Footer;

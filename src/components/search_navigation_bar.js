@@ -11,7 +11,7 @@ const SearchNavigationBar = () => {
   };
 
   return (
-    <div className="flex w-full h-[80px] px-[88px] py-4 justify-between items-center bg-white border border-[#EAECEE]">
+    <div className="flex w-full h-auto min-h-[80px] container-page py-4 justify-between items-center bg-white border-b border-[#EAECEE] gap-4 flex-wrap md:flex-nowrap">
       <Logo />
       <SearchIcon />
       <Button
